@@ -1,32 +1,35 @@
-﻿{% extends 'base.html' %}
-
+﻿{% extends "base.html" %}
 {% block title %}Departamentos{% endblock %}
-
 {% block content %}
-<h1>Listado de Departamentos</h1>
+<h2>Departamentos</h2>
+<a href="{% url 'departamento:nuevo' %}" class="btn btn-primary">➕ Nuevo Departamento</a>
+<a href="{% url 'departamento:enviar_listado' %}" class="btn btn-secondary">✉️ Enviar listado por correo</a>
 
-<a href="{% url 'departamento:nuevo' %}" class="btn btn-primary">Nuevo Departamento</a>
-
-<table border="1" cellspacing="0" cellpadding="5">
+<table class="table table-striped">
     <thead>
         <tr>
-            <th>Código</th>
+            <th>ID</th>
             <th>Nombre</th>
+            <th>Código</th>
             <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
         {% for d in departamentos %}
         <tr>
-            <td>{{ d.codigo }}</td>
+            <td>{{ d.id }}</td>
             <td>{{ d.nombre }}</td>
+            <td>{{ d.codigo }}</td>
             <td>
-                <a href="{% url 'departamento:borrar' d.pk %}">Eliminar</a>
+                <a href="{% url 'departamento:borrar' d.pk %}" class="btn btn-danger btn-sm">Borrar</a>
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="3">No hay departamentos registrados.</td></tr>
+        <tr>
+            <td colspan="4">No hay departamentos.</td>
+        </tr>
         {% endfor %}
     </tbody>
 </table>
 {% endblock %}
+

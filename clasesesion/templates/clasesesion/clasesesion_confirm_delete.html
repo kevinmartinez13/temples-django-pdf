@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Confirmar borrado{% endblock %}
 {% block content %}
-  <h1>Confirmar borrado</h1>
-  <p>¿Quieres borrar la sesión <strong>{{ object }}</strong>?</p>
+  <h2>¿Seguro quieres borrar esta sesión?</h2>
+  <p>{{ object }}</p>
   <form method="post">{% csrf_token %}
     <button type="submit">Sí, borrar</button>
-    <a href="{% url 'clasesesion:sesion_list' %}">Cancelar</a>
   </form>
+  <a href="{% url 'clasesesion:sesion_list' %}">Cancelar</a>
 {% endblock %}
+

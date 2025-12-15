@@ -1,0 +1,24 @@
+<h2>Listado de Matrículas</h2>
+<table border="1" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Estudiante</th>
+      <th>Clase</th>
+      <th>Fecha Inscripción</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for m in matriculas %}
+    <tr>
+      <td>{{ m.estudiante }}</td>
+      <td>{{ m.clase_sesion }}</td>
+      <td>{{ m.fecha_inscripcion }}</td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="3">No hay matrículas</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+

@@ -2,11 +2,24 @@
 {% block title %}Estudiantes{% endblock %}
 {% block content %}
 <h1>Estudiantes</h1>
-<p><a class="btn" href="{% url 'estudiante:nuevo' %}">Nuevo Estudiante</a></p>
 
-<table>
+<!-- Botón para crear nuevo estudiante -->
+<p>
+  <a class="btn btn-primary" href="{% url 'estudiante:nuevo' %}">Nuevo Estudiante</a>
+  <!-- Botón para enviar listado por correo -->
+  <a class="btn btn-success" href="{% url 'estudiante:enviar_listado' %}">Enviar listado por correo</a>
+</p>
+
+<table class="table table-striped">
   <thead>
-    <tr><th>Matrícula</th><th>Apellido</th><th>Nombre</th><th>Email</th><th>Fecha Nac.</th><th>Acciones</th></tr>
+    <tr>
+      <th>Matrícula</th>
+      <th>Apellido</th>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Fecha Nac.</th>
+      <th>Acciones</th>
+    </tr>
   </thead>
   <tbody>
   {% for e in estudiantes %}
@@ -16,7 +29,9 @@
       <td>{{ e.nombre }}</td>
       <td>{{ e.email }}</td>
       <td>{{ e.fecha_nacimiento }}</td>
-      <td><a href="{% url 'estudiante:borrar' e.pk %}">Borrar</a></td>
+      <td>
+        <a class="btn btn-danger btn-sm" href="{% url 'estudiante:borrar' e.pk %}">Borrar</a>
+      </td>
     </tr>
   {% empty %}
     <tr><td colspan="6">No hay estudiantes</td></tr>

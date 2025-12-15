@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Listado de Estudiantes</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+  </style>
+</head>
+<body>
+  <h2>Listado de Estudiantes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Matrícula</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Fecha Nac.</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in estudiantes %}
+      <tr>
+        <td>{{ e.matricula_id }}</td>
+        <td>{{ e.apellido }}</td>
+        <td>{{ e.nombre }}</td>
+        <td>{{ e.email }}</td>
+        <td>{{ e.fecha_nacimiento }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Aulas</title>
+</head>
+<body>
+    <h1>Listado de Aulas</h1>
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Número</th>
+                <th>Edificio</th>
+                <th>Capacidad</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for aula in aulas %}
+            <tr>
+                <td>{{ aula.id }}</td>
+                <td>{{ aula.numero }}</td>
+                <td>{{ aula.edificio.nombre }}</td>
+                <td>{{ aula.capacidad }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

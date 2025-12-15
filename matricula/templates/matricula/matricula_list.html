@@ -2,22 +2,32 @@
 {% block title %}Matrículas{% endblock %}
 {% block content %}
 <h1>Matrículas</h1>
-<p><a class="btn" href="{% url 'matricula:nuevo' %}">Nueva Matrícula</a></p>
+<p>
+  <a href="{% url 'matricula:nuevo' %}" class="btn btn-success">Nueva Matrícula</a>
+  <a href="{% url 'matricula:enviar_listado' %}" class="btn btn-primary">Enviar Listado PDF</a>
+</p>
 
-<table>
-  <thead><tr><th>ID</th><th>Estudiante</th><th>Sesión</th><th>Fecha</th><th>Acciones</th></tr></thead>
-  <tbody>
-    {% for m in matriculas %}
+<table class="table">
+  <thead>
     <tr>
-      <td>{{ m.id }}</td>
+      <th>Estudiante</th>
+      <th>Clase</th>
+      <th>Fecha Inscripción</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for m in matriculas %}
+    <tr>
       <td>{{ m.estudiante }}</td>
       <td>{{ m.clase_sesion }}</td>
       <td>{{ m.fecha_inscripcion }}</td>
-      <td><a href="{% url 'matricula:borrar' m.pk %}">Borrar</a></td>
+      <td><a href="{% url 'matricula:borrar' m.pk %}" class="btn btn-danger">Borrar</a></td>
     </tr>
-    {% empty %}
-    <tr><td colspan="5">No hay matrículas</td></tr>
-    {% endfor %}
+  {% empty %}
+    <tr><td colspan="4">No hay matrículas</td></tr>
+  {% endfor %}
   </tbody>
 </table>
 {% endblock %}
+

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Calificaciones</title>
+</head>
+<body>
+    <h1>Listado de Calificaciones</h1>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th>
+            <th>Matrícula</th>
+            <th>Valor</th>
+            <th>Comentarios</th>
+        </tr>
+        {% for c in calificaciones %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.matricula }}</td>
+            <td>{{ c.valor }}</td>
+            <td>{{ c.comentarios }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

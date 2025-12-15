@@ -1,34 +1,23 @@
-{% extends 'base.html' %}
-{% block title %}Confirmar Borrado{% endblock %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Borrar Aula</title>
+</head>
+<body>
 
-{% block content %}
-  <h1>Confirmar borrado</h1>
+<h2>¿Seguro que deseas borrar el aula {{ aula.numero }}?</h2>
 
-  <p>¿Estás seguro que quieres <strong>borrar permanentemente</strong> este aula?</p>
-
-  <ul>
-    <li><strong>ID:</strong> {{ aula.pk }}</li>
-    <li><strong>Número:</strong> {{ aula.numero }}</li>
-    <li><strong>Edificio:</strong> {{ aula.edificio }}</li>
-    <li><strong>Capacidad:</strong> {{ aula.capacidad }}</li>
-  </ul>
-
-  <p role="alert">Esta acción es <strong>permanente</strong> y no se puede deshacer.</p>
-
-  <form method="post" action="">
+<form method="post">
     {% csrf_token %}
-    <button type="submit">Sí, borrar permanentemente</button>
+    <button type="submit">Sí, borrar</button>
     <a href="{% url 'aula:listar' %}">Cancelar</a>
-  </form>
+</form>
 
-  <!-- JS opcional: confirmación extra (no sustituye al POST) -->
-  <script>
-    // Solo si quieres una segunda confirmación en el cliente:
-    document.querySelector('form').addEventListener('submit', function(e){
-      if(!confirm('¿Realmente deseas borrar este aula? Esta acción no se puede deshacer.')){
-        e.preventDefault();
-      }
-    });
-  </script>
-{% endblock %}
+</body>
+</html>
+
+
+
+
 

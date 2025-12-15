@@ -1,16 +1,12 @@
-﻿{% extends 'base.html' %}
-
+﻿{% extends "base.html" %}
 {% block title %}Nuevo Departamento{% endblock %}
-
 {% block content %}
-<h1>Crear o Editar Departamento</h1>
-
+<h2>Crear Departamento</h2>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-
-    <button type="submit">Guardar</button>
+    <button type="submit" class="btn btn-success">Guardar</button>
 </form>
-
-<a href="{% url 'departamento:listar' %}">Volver</a>
+<a href="{% url 'departamento:listar' %}" class="btn btn-secondary">Volver</a>
 {% endblock %}
+

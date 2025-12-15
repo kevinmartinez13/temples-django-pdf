@@ -2,7 +2,8 @@
 {% block title %}Calificaciones{% endblock %}
 {% block content %}
   <h2>Calificaciones</h2>
-  <a href="{% url 'calificacion:create' %}">Crear nueva</a>
+  <a href="{% url 'calificacion:create' %}">➕ Crear nueva</a> |
+<a href="{% url 'calificacion:enviar_listado' %}">📧 Enviar listado por correo</a>
   <ul>
     {% for c in calificaciones %}
       <li>

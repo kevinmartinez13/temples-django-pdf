@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Confirmar borrado{% endblock %}
 {% block content %}
-  <h1>Confirmar borrado</h1>
-  <p>¿Seguro que quieres borrar el curso <strong>{{ object }}</strong>?</p>
-  <form method="post">{% csrf_token %}
+<h2>¿Seguro quieres borrar este curso?</h2>
+<p>{{ object }}</p>
+<form method="post">{% csrf_token %}
     <button type="submit">Sí, borrar</button>
-    <a href="{% url 'curso:curso_list' %}">Cancelar</a>
-  </form>
+</form>
+<a href="{% url 'curso:list' %}">Cancelar</a>
 {% endblock %}
+

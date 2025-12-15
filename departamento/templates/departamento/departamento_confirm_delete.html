@@ -1,16 +1,11 @@
-﻿{% extends 'base.html' %}
-
-{% block title %}Eliminar Departamento{% endblock %}
-
+﻿{% extends "base.html" %}
+{% block title %}Borrar Departamento{% endblock %}
 {% block content %}
-<h1>¿Eliminar este departamento?</h1>
-
-<p><strong>{{ object.nombre }}</strong> ({{ object.codigo }})</p>
-
+<h2>¿Seguro quieres borrar este departamento?</h2>
+<p>{{ object }}</p>
 <form method="post">
     {% csrf_token %}
-    <button type="submit">Sí, eliminar</button>
+    <button type="submit" class="btn btn-danger">Sí, borrar</button>
+    <a href="{% url 'departamento:listar' %}" class="btn btn-secondary">Cancelar</a>
 </form>
-
-<a href="{% url 'departamento:listar' %}">Cancelar</a>
 {% endblock %}

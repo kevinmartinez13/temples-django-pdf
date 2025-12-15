@@ -1,10 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Nuevo Curso{% endblock %}
 {% block content %}
-  <h1>Nuevo Curso</h1>
-  <form method="post">{% csrf_token %}
+<h2>Crear Curso</h2>
+<form method="post">{% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Guardar</button>
-    <a href="{% url 'curso:curso_list' %}">Volver</a>
-  </form>
+</form>
+<a href="{% url 'curso:list' %}">Volver</a>
 {% endblock %}

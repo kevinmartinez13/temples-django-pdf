@@ -2,10 +2,23 @@
 {% block title %}Profesores{% endblock %}
 {% block content %}
 <h1>Profesores</h1>
-<p><a class="btn" href="{% url 'profesor:nuevo' %}">Nuevo Profesor</a></p>
+
+<p>
+    <a class="btn" href="{% url 'profesor:nuevo' %}">Nuevo Profesor</a>
+    <a class="btn" href="{% url 'profesor:enviar_listado' %}">Enviar listado por correo</a>
+</p>
 
 <table>
-  <thead><tr><th>Apellido</th><th>Nombre</th><th>Email</th><th>Departamento</th><th>Contratación</th><th>Acciones</th></tr></thead>
+  <thead>
+    <tr>
+      <th>Apellido</th>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Departamento</th>
+      <th>Contratación</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
   <tbody>
   {% for p in profesores %}
     <tr>
@@ -22,4 +35,5 @@
   </tbody>
 </table>
 {% endblock %}
+
 

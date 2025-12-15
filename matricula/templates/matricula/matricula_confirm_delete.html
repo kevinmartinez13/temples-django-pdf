@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Confirmar borrado{% endblock %}
 {% block content %}
-  <h1>Confirmar borrado</h1>
-  <p>¿Eliminar la matrícula <strong>{{ object }}</strong>?</p>
-  <form method="post">{% csrf_token %}
-    <button type="submit">Sí, borrar</button>
-    <a href="{% url 'matricula:listar' %}">Cancelar</a>
-  </form>
+<h2>Confirmar borrado</h2>
+<p>¿Seguro que quieres borrar la matrícula <strong>{{ object }}</strong>?</p>
+<form method="post">{% csrf_token %}
+  <button type="submit" class="btn btn-danger">Sí, borrar</button>
+  <a href="{% url 'matricula:listar' %}" class="btn btn-secondary">Cancelar</a>
+</form>
 {% endblock %}
+
+

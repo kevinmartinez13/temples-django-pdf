@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Semestres</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #000; padding: 5px; text-align: left; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>Listado de Semestres</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Activo</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for s in semestres %}
+            <tr>
+                <td>{{ s.nombre }}</td>
+                <td>{{ s.fecha_inicio }}</td>
+                <td>{{ s.fecha_fin }}</td>
+                <td>{{ s.activo }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">No hay semestres</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+>
